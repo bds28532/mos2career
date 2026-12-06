@@ -679,6 +679,8 @@ header .lead{max-width:860px;margin-bottom:18px}
         <p id="army-68w-guide-description">Compare combat medic experience with clinical and nonclinical roles, credential requirements, and resume examples.</p>
         <span class="m2c-guide-action">Read the Army 68W guide <span aria-hidden="true">→</span></span>
       </a>
+      <a class="m2c-guide-card" href="/army-42a-civilian-jobs/" aria-labelledby="army-42a-guide-title" aria-describedby="army-42a-guide-description"><h4 id="army-42a-guide-title">Army 42A civilian jobs</h4><p id="army-42a-guide-description">Compare personnel records, HR support, and onboarding paths with salary sources, qualifications, and resume examples.</p><span class="m2c-guide-action">Read the Army 42A guide <span aria-hidden="true">→</span></span></a>
+      <a class="m2c-guide-card" href="/air-force-1d7x1-civilian-jobs/" aria-labelledby="air-force-1d7x1-guide-title" aria-describedby="air-force-1d7x1-guide-description"><h4 id="air-force-1d7x1-guide-title">Air Force 1D7X1 civilian jobs</h4><p id="air-force-1d7x1-guide-description">Match IT support, networking, and systems duties to civilian searches, salary benchmarks, and resume examples.</p><span class="m2c-guide-action">Read the Air Force 1D7X1 guide <span aria-hidden="true">→</span></span></a>
     </div>
     <p class="m2c-guide-intro" style="margin-top:16px"><a href="/career-guides/">Browse all military career guides</a></p>
   </nav>
@@ -1095,7 +1097,7 @@ const missing=role.skills.filter(s=>
 // GA4 funnel events never include personal information or profile answers.
 function m2cTrackEvent(name,params={}){
   const sourceGuide=document.getElementById("profileForm")?.getAttribute("data-source-guide");
-  const guides=['army-25b','army-68w','army-92y','navy-fc','navy-it','navy-ls','navy-et','navy-hm'];
+  const guides=['army-25b','army-68w','army-92y','navy-fc','navy-it','navy-ls','navy-et','navy-hm','army-42a','air-force-1d7x1'];
   const safeParams=guides.includes(sourceGuide)?{...params,source_guide:sourceGuide}:params;
   if(typeof gtag==="function") gtag("event",name,safeParams);
 }

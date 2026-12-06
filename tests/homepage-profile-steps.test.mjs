@@ -456,12 +456,13 @@ for (const [id, guide] of Object.entries(SPECIALTY_GUIDES)) {
   });
 }
 
-test('a guide-prefilled visitor gets real free results with anonymous guide attribution and no profile POST', () => {
+for (const [id, expectedBranch, expectedSpecialty] of [['army-25b', 'Army', '25B'], ['army-42a', 'Army', '42A'], ['air-force-1d7x1', 'Air Force', '1D7X1']]) {
+test(id + ' visitors get real free results with anonymous guide attribution and no profile POST', () => {
   const p = page({ specialty: '' });
-  openGuide(p);
+  openGuide(p, id);
   p.preview();
-  assert.equal(p.context.currentReport.profile.branch, 'Army');
-  assert.equal(p.context.currentReport.profile.specialty, '25B');
+  assert.equal(p.context.currentReport.profile.branch, expectedBranch);
+  assert.equal(p.context.currentReport.profile.specialty, expectedSpecialty);
   assert.equal(p.context.currentReport.profile.duties, '');
   assert.equal(p.context.currentReport.profile.education, null);
   assert.equal(p.context.currentReport.results.length, 7);
@@ -470,9 +471,10 @@ test('a guide-prefilled visitor gets real free results with anonymous guide attr
   assert.equal(p.element('submissionId').value, '');
   assert.equal(p.element('contactStep').hidden, false);
   assert.equal(p.element('specialtyGuideHandoff').hidden, true);
-  assert.deepEqual(guideEvents(p).find(event => event[1] === 'career_translator_completed'), ['event', 'career_translator_completed', { source_guide: 'army-25b' }]);
+  assert.deepEqual(guideEvents(p).find(event => event[1] === 'career_translator_completed'), ['event', 'career_translator_completed', { source_guide: id }]);
   locked(p);
 });
+}
 
 for (const [label, prepare] of [
   ['an existing specialty', p => p.change('specialty', 'IT')],

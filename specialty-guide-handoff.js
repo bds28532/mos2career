@@ -1,5 +1,7 @@
 // Guide IDs carry public page context, never a visitor's answers or credentials.
 export const SPECIALTY_GUIDES = Object.freeze({
+  'army-42a': Object.freeze({ branch: 'Army', specialty: '42A', label: 'Army 42A', path: '/army-42a-civilian-jobs/' }),
+  'air-force-1d7x1': Object.freeze({ branch: 'Air Force', specialty: '1D7X1', label: 'Air Force 1D7X1', path: '/air-force-1d7x1-civilian-jobs/' }),
   'army-25b': Object.freeze({ branch: 'Army', specialty: '25B', label: 'Army 25B', path: '/army-25b-civilian-jobs/' }),
   'army-68w': Object.freeze({ branch: 'Army', specialty: '68W', label: 'Army 68W', path: '/army-68w-civilian-jobs/' }),
   'army-92y': Object.freeze({ branch: 'Army', specialty: '92Y', label: 'Army 92Y', path: '/army-92y-civilian-jobs/' }),
